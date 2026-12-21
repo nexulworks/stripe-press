@@ -7,9 +7,7 @@ import LibraryIndex from '@/components/LibraryIndex'
 export default async function HomePage() {
   const [books, pages] = await Promise.all([getBooks(), getPages()])
 
-  const featured = [...books]
-    .sort((a, b) => getDateValue(b) - getDateValue(a))
-    .slice(0, 10)
+  const featured = [...books].sort((a, b) => getDateValue(b) - getDateValue(a))
 
   const websites = pages
     .filter((page) => !isUtilityPage(page.slug))
